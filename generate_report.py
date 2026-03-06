@@ -19,10 +19,10 @@ import os
 # ============================================================
 PROJECT_TITLE = "Prompt-Driven AI Web Automation Using LLM"
 STUDENTS = [
-    ("Student Name 1", "Roll Number 1"),
-    ("Student Name 2", "Roll Number 2"),
-    ("Student Name 3", "Roll Number 3"),
-    ("Student Name 4", "Roll Number 4"),
+    ("Abdur Rahman", "160922733043"),
+    ("Mohd Aman", "160922733029"),
+    ("Syed Shafeeq Ahmed", "160922733030"),
+    ("Mohd Ishaq", "160922733041"),
 ]
 GUIDE_NAME = "Name of the Guide"
 GUIDE_DESIGNATION = "Designation"
@@ -122,6 +122,7 @@ def add_left_text(text, font_size=12, bold=False, space_after=6, space_before=0,
 
 def add_chapter_heading(chapter_num, title):
     p1 = add_centered_text(f"CHAPTER {chapter_num}", font_size=18, bold=True, space_before=24, space_after=3)
+    p1.paragraph_format.page_break_before = True
     p1.paragraph_format.keep_with_next = True
     p2 = add_centered_text(title.upper(), font_size=16, bold=True, space_after=10)
     p2.paragraph_format.keep_with_next = True
@@ -1134,57 +1135,221 @@ add_heading_numbered("2.1", "Introduction")
 add_justified_text(
     "A thorough review of existing literature is essential to understand the current state of "
     "research in web automation, large language model-based agents, and browser automation frameworks. "
-    "This chapter surveys ten significant research papers and technical publications that form the "
+    "This chapter surveys significant research papers and technical publications that form the "
     "theoretical and practical foundation of this project. The review covers topics including "
     "LLM-driven web agents, prompt engineering for tool use, browser automation with Playwright, "
     "intelligent form filling systems, real-time web communication, and AI-based data extraction "
-    "techniques."
+    "techniques. Each paper is reviewed in detail to identify its contributions, methodology, "
+    "limitations, and relevance to this project."
 )
 
-# 2.2 Literature Review
-add_heading_numbered("2.2", "Literature Review")
+# 2.2 Detailed Literature Review
+add_heading_numbered("2.2", "Detailed Literature Review")
+
+# --- Paper 1 ---
+add_heading_numbered("2.2.1", "ReAct: Synergizing Reasoning and Acting in Language Models")
+add_justified_text("Authors: Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan", font_size=11, bold=True, space_after=2)
+add_justified_text("Year: 2023 | Published in: International Conference on Learning Representations (ICLR)", font_size=11, space_after=4)
+
+add_justified_text(
+    "This seminal paper introduced the ReAct framework, which interleaves chain-of-thought reasoning "
+    "with action generation in large language models. The authors demonstrated that by prompting LLMs "
+    "to generate both verbal reasoning traces and task-specific actions in an alternating fashion, "
+    "models can interact with external environments more effectively. The framework was evaluated on "
+    "diverse tasks including multi-hop question answering (HotpotQA), fact verification (FEVER), and "
+    "interactive decision-making tasks (ALFWorld, WebShop)."
+)
+add_justified_text(
+    "The key insight from ReAct is that reasoning helps the model plan and update its beliefs about "
+    "the task, while actions allow it to gather new information from the environment. On WebShop, a "
+    "simulated e-commerce environment, ReAct achieved a 40% success rate compared to 29% for "
+    "action-only baselines, demonstrating the value of interleaved reasoning for web navigation tasks. "
+    "The paper also showed that ReAct reduces hallucination by grounding model outputs in real "
+    "observations from the environment."
+)
+add_justified_text(
+    "Relevance to this project: The ReAct paradigm directly inspired the agent loop architecture in "
+    "our system. Our ScraperAgent and FormFillerAgent follow the same pattern — at each step, Claude AI "
+    "reasons about the current page state (visible text, elements, screenshot) and then decides the "
+    "next action (click, fill, scroll, navigate) through structured tool_use calls. This interleaved "
+    "reasoning-action approach ensures that the agent adapts its strategy based on actual browser state "
+    "rather than making blind predictions.", space_after=10
+)
+
+# --- Paper 2 ---
+add_heading_numbered("2.2.2", "WebArena: A Realistic Web Environment for Building Autonomous Agents")
+add_justified_text("Authors: Shuyan Zhou, Frank F. Xu, Hao Zhu, Xuhui Zhou, Robert Lo, et al.", font_size=11, bold=True, space_after=2)
+add_justified_text("Year: 2024 | Published in: International Conference on Learning Representations (ICLR)", font_size=11, space_after=4)
+
+add_justified_text(
+    "WebArena presented a comprehensive benchmark environment for evaluating autonomous web agents on "
+    "realistic tasks. Unlike previous benchmarks that used simplified or synthetic web environments, "
+    "WebArena deployed fully functional websites (e-commerce, forums, code repositories, content "
+    "management systems) that mirror real-world complexity. The benchmark includes 812 tasks spanning "
+    "navigation, information retrieval, form filling, and content management, each with functional "
+    "success criteria rather than surface-level metrics."
+)
+add_justified_text(
+    "The authors evaluated several LLM-based agents including GPT-4 and found that even the best "
+    "performing model achieved only 14.41% end-to-end task success rate, highlighting the significant "
+    "gap between current LLM capabilities and human-level web automation. Key failure modes included "
+    "incorrect element identification, inability to handle dynamic content, and difficulty with "
+    "multi-step task planning. The paper concluded that structured tool interfaces, better page state "
+    "representations, and improved action grounding are critical for advancing web agent performance."
+)
+add_justified_text(
+    "Relevance to this project: WebArena's findings directly influenced our design decisions. The low "
+    "success rates on complex tasks motivated our choice to provide real-time visual feedback via "
+    "SocketIO, allowing users to monitor and intervene during automation. The benchmark's emphasis on "
+    "structured tool interfaces validated our approach of defining seven explicit tool schemas (click, "
+    "fill, select_option, navigate, scroll, extract_data, done) for Claude's tool_use capability, "
+    "rather than relying on free-form action generation.", space_after=10
+)
+
+# --- Paper 3 ---
+add_heading_numbered("2.2.3", "Mind2Web: Towards a Generalist Agent for the Web")
+add_justified_text("Authors: Xiang Deng, Yu Gu, Boyuan Zheng, Shijie Chen, Samuel Stevens, et al.", font_size=11, bold=True, space_after=2)
+add_justified_text("Year: 2024 | Published in: Advances in Neural Information Processing Systems (NeurIPS)", font_size=11, space_after=4)
+
+add_justified_text(
+    "Mind2Web proposed the first large-scale dataset and evaluation framework for building generalist "
+    "web agents. The dataset contains over 2,350 tasks collected from 137 real-world websites spanning "
+    "31 domains. Each task includes natural language instructions, complete action sequences, and "
+    "webpage snapshots. The authors introduced a two-stage approach: first ranking candidate HTML "
+    "elements based on the instruction, then selecting and executing the appropriate action on the "
+    "top-ranked elements."
+)
+add_justified_text(
+    "The study revealed that while LLMs show promising capabilities in understanding web pages and "
+    "following instructions, they struggle with generalizing to unseen websites, handling complex DOM "
+    "structures, and maintaining context across multi-step interactions. GPT-4 achieved 41.1% "
+    "element accuracy on cross-website tasks, indicating that current models need better page state "
+    "extraction and element identification strategies."
+)
+add_justified_text(
+    "Relevance to this project: Mind2Web's findings on element identification challenges informed our "
+    "PageState extraction approach. Instead of passing raw HTML (which can be extremely large), our "
+    "system extracts a structured representation of interactive elements (buttons, inputs, links, "
+    "dropdowns) with their IDs, labels, and visible text. This focused page state representation "
+    "significantly improves Claude's ability to identify and interact with the correct elements, "
+    "addressing the core challenge identified by Mind2Web.", space_after=10
+)
+
+# --- Paper 4 ---
+add_heading_numbered("2.2.4", "Tool Use with Claude: Structured Outputs for Agent Workflows")
+add_justified_text("Authors: Anthropic Research Team", font_size=11, bold=True, space_after=2)
+add_justified_text("Year: 2024 | Published in: Anthropic Technical Documentation", font_size=11, space_after=4)
+
+add_justified_text(
+    "This technical documentation from Anthropic detailed Claude's tool_use capability, which enables "
+    "the model to generate structured JSON tool calls within conversational contexts. Unlike "
+    "free-form text generation, tool_use provides a typed interface where the model selects from "
+    "predefined tool schemas, each specifying the tool name, parameter types, and descriptions. The "
+    "model returns a tool_use content block with the chosen tool and its arguments, which the "
+    "application can then execute and return results for the model to incorporate into its reasoning."
+)
+add_justified_text(
+    "The documentation demonstrated that Claude's tool_use works particularly well for agent "
+    "workflows where the model needs to take sequential actions based on environmental feedback. "
+    "Key features include: (1) multi-tool support allowing multiple tool calls in a single response, "
+    "(2) forced tool use through the tool_choice parameter, (3) streaming support for real-time "
+    "feedback, and (4) vision-capable tool use where Claude can process screenshots alongside tool "
+    "definitions. The structured nature of tool_use responses eliminates parsing errors common in "
+    "free-text action generation."
+)
+add_justified_text(
+    "Relevance to this project: Claude's tool_use capability is the core mechanism powering both "
+    "automation modules. Our ClaudeClient class defines seven tool schemas that Claude uses to control "
+    "the Playwright browser. The structured JSON responses ensure reliable parsing of actions, and "
+    "the vision capability allows Claude to process live screenshots of web pages alongside the "
+    "extracted DOM state, enabling both visual and structural understanding of the target website.", space_after=10
+)
+
+# --- Paper 5 ---
+add_heading_numbered("2.2.5", "Playwright: Reliable End-to-End Testing for Modern Web Apps")
+add_justified_text("Authors: Microsoft Development Team", font_size=11, bold=True, space_after=2)
+add_justified_text("Year: 2024 | Published in: Microsoft Open Source Documentation", font_size=11, space_after=4)
+
+add_justified_text(
+    "Playwright is an open-source browser automation library developed by Microsoft that supports "
+    "Chromium, Firefox, and WebKit browsers. The documentation describes Playwright's architecture "
+    "based on the Chrome DevTools Protocol (CDP), which provides low-level browser control including "
+    "page navigation, element interaction, network interception, and screenshot capture. Unlike "
+    "Selenium, Playwright uses a single API across all supported browsers and provides auto-waiting "
+    "mechanisms that eliminate the need for manual sleep/wait commands."
+)
+add_justified_text(
+    "Key features highlighted include: browser contexts for parallel isolated sessions, headless and "
+    "headed execution modes, built-in screenshot and PDF generation, network request interception, "
+    "and geolocation/permission emulation. Playwright's async API enables non-blocking browser "
+    "operations, making it suitable for integration with web frameworks like Flask-SocketIO where "
+    "blocking the event loop would prevent real-time updates."
+)
+add_justified_text(
+    "Relevance to this project: Playwright serves as the browser automation backbone of our system. "
+    "The BrowserManager class wraps Playwright's async API, providing methods for launching browsers, "
+    "creating contexts, and managing page lifecycle. BrowserActions translates Claude's tool calls "
+    "into Playwright operations — element.click() for the click tool, element.fill() for the fill "
+    "tool, page.goto() for navigate, and page.screenshot() for capturing live browser state. "
+    "Playwright's auto-wait feature ensures actions execute only when elements are actionable, "
+    "significantly improving automation reliability.", space_after=10
+)
+
+# --- Paper 6 ---
+add_heading_numbered("2.2.6", "WebGPT: Browser-Assisted Question-Answering with Human Feedback")
+add_justified_text("Authors: Reiichiro Nakano, Jacob Hilton, Suchir Balaji, Jeff Wu, et al.", font_size=11, bold=True, space_after=2)
+add_justified_text("Year: 2022 | Published in: arXiv preprint (OpenAI Research)", font_size=11, space_after=4)
+
+add_justified_text(
+    "WebGPT demonstrated that language models augmented with browser interaction capabilities can "
+    "perform web searches and extract information more accurately than standalone models. The system "
+    "allowed GPT-3 to issue browser commands (search, click links, scroll, quote passages) to gather "
+    "information from the web before generating answers. The model was trained using imitation "
+    "learning on human demonstrations followed by reinforcement learning from human feedback (RLHF) "
+    "to improve the quality of its web browsing strategy."
+)
+add_justified_text(
+    "The evaluation showed that WebGPT's answers were preferred over human-written answers 56% of "
+    "the time on the ELI5 long-form question-answering dataset. The paper highlighted that the "
+    "combination of browsing capability with LLM reasoning significantly reduces factual errors, "
+    "as the model can verify information against web sources rather than relying solely on parametric "
+    "knowledge. Key limitations included the sequential nature of browsing (slow task completion) and "
+    "difficulty with websites requiring complex interactions beyond simple clicking and scrolling."
+)
+add_justified_text(
+    "Relevance to this project: WebGPT's approach of combining LLM reasoning with browser actions "
+    "is the foundational concept behind our system. However, while WebGPT was limited to search and "
+    "information gathering, our platform extends this paradigm to include data extraction with "
+    "structured export (Excel) and automated form filling. Additionally, our use of Playwright "
+    "instead of a simulated browser environment enables interaction with real-world websites, and "
+    "our SocketIO-based live view provides the transparency that WebGPT lacked.", space_after=10
+)
+
+# 2.3 Summary Table
+add_heading_numbered("2.3", "Summary of Literature Review")
 
 p = add_centered_text("Table 2.1: Summary of Literature Review", font_size=11, bold=True, space_after=4)
 p.paragraph_format.keep_with_next = True
 
-lit_headers = ["S.No", "Author(s)", "Title", "Year", "Key Findings"]
+lit_headers = ["S.No", "Author(s)", "Title", "Year", "Key Contribution"]
 lit_rows = [
-    ["1", "Yao et al.", "ReAct: Synergizing Reasoning and Acting in Language Models", "2023",
-     "Introduced the ReAct framework combining chain-of-thought reasoning with action generation, "
-     "enabling LLMs to interact with external environments through tool use."],
-    ["2", "Zhou et al.", "WebArena: A Realistic Web Environment for Building Autonomous Agents", "2024",
-     "Presented a benchmark for evaluating web agents on realistic tasks, showing that current LLMs "
-     "achieve limited success on complex web navigation without structured tool interfaces."],
+    ["1", "Yao et al.", "ReAct: Synergizing Reasoning and Acting in LLMs", "2023",
+     "Interleaved reasoning-action framework for LLM agents; 40% success on WebShop tasks"],
+    ["2", "Zhou et al.", "WebArena: A Realistic Web Environment for Autonomous Agents", "2024",
+     "Realistic web benchmark with 812 tasks; best LLM achieved 14.41% success rate"],
     ["3", "Deng et al.", "Mind2Web: Towards a Generalist Agent for the Web", "2024",
-     "Proposed a large-scale dataset and framework for training web agents capable of following "
-     "natural language instructions across diverse websites."],
-    ["4", "Nakano et al.", "WebGPT: Browser-Assisted Question-Answering with Human Feedback", "2022",
-     "Demonstrated that LLMs augmented with browser interaction capabilities can perform web "
-     "searches and extract information more accurately than standalone models."],
-    ["5", "Anthropic", "Tool Use with Claude: Structured Outputs for Agent Workflows", "2024",
-     "Documented Claude's tool_use capability enabling structured JSON tool calls within "
-     "conversational contexts, forming the basis for agent-based automation."],
-    ["6", "Microsoft", "Playwright: Reliable End-to-End Testing for Modern Web Apps", "2024",
-     "Introduced Playwright as a cross-browser automation library supporting Chromium, Firefox, "
-     "and WebKit with auto-wait capabilities and network interception."],
-    ["7", "Gur et al.", "A Real-World WebAgent with Planning, Long Context, and Program Synthesis", "2024",
-     "Developed WebAgent combining HTML summarization, task planning, and program synthesis for "
-     "autonomous web navigation with improved generalization."],
-    ["8", "Zheng et al.", "GPT-4V(ision) is a Generalist Web Agent if Grounded", "2024",
-     "Showed that multimodal LLMs with visual grounding can navigate websites using screenshots, "
-     "supporting the approach of streaming live screenshots for AI decision-making."],
-    ["9", "Furuta et al.", "Multimodal Web Navigation with Instruction-Finetuned Foundation Models", "2024",
-     "Explored fine-tuning foundation models for web navigation tasks using multimodal inputs "
-     "including HTML content and visual screenshots."],
-    ["10", "Kim et al.", "Language Models as Automated Form Fillers: Challenges and Opportunities", "2023",
-     "Analyzed the use of LLMs for automated form filling, identifying field mapping accuracy and "
-     "context understanding as key challenges addressed by tool_use interfaces."],
+     "Large-scale dataset of 2,350+ tasks across 137 websites; two-stage element ranking approach"],
+    ["4", "Anthropic", "Tool Use with Claude: Structured Outputs for Agent Workflows", "2024",
+     "Claude's tool_use capability for structured JSON tool calls with vision support"],
+    ["5", "Microsoft", "Playwright: Reliable End-to-End Testing for Modern Web Apps", "2024",
+     "Cross-browser automation library with auto-wait, CDP-based control, and async API"],
+    ["6", "Nakano et al.", "WebGPT: Browser-Assisted QA with Human Feedback", "2022",
+     "LLM + browser browsing; answers preferred over human 56% of the time on ELI5"],
 ]
-table = add_table_with_style(lit_headers, lit_rows, col_widths=[Inches(0.5), Inches(1.0), Inches(2.0), Inches(0.5), Inches(2.5)])
-keep_table_on_one_page(table)
+table = add_table_with_style(lit_headers, lit_rows, col_widths=[Inches(0.4), Inches(1.0), Inches(2.0), Inches(0.5), Inches(2.6)])
 
-# 2.3 Summary of Literature
-add_heading_numbered("2.3", "Summary of Literature")
+# 2.4 Research Gaps and Project Motivation
+add_heading_numbered("2.4", "Research Gaps and Project Motivation")
 
 add_justified_text(
     "The literature review reveals a growing body of research on LLM-powered web agents, with "
@@ -1200,7 +1365,8 @@ add_justified_text(
     "combine LLM-driven automation with real-time visual feedback. Most research focuses on "
     "benchmark performance metrics rather than building accessible tools for end users. Additionally, "
     "few studies address the integration of document parsing (such as PDF resume extraction) with "
-    "automated form filling in a unified platform."
+    "automated form filling in a unified platform. The existing systems are largely research "
+    "prototypes evaluated on controlled benchmarks rather than deployable applications."
 )
 
 add_justified_text(
@@ -1260,10 +1426,6 @@ keep_table_on_one_page(table)
 # 3.2 System Architecture
 add_heading_numbered("3.2", "System Architecture")
 
-arch_path = os.path.join(FIGURES_DIR, "system_architecture.png")
-if os.path.exists(arch_path):
-    add_figure(arch_path, "Fig 3.1: System Architecture Diagram", width=Inches(5.5))
-
 add_justified_text(
     "The system architecture follows a layered design pattern that cleanly separates concerns across "
     "four distinct layers: the Presentation Layer, the Application Layer, the Intelligence Layer, "
@@ -1291,15 +1453,15 @@ add_justified_text(
     "navigating to URLs, and scrolling pages."
 )
 
+arch_path = os.path.join(FIGURES_DIR, "system_architecture.png")
+if os.path.exists(arch_path):
+    add_figure(arch_path, "Fig 3.1: System Architecture Diagram", width=Inches(5.5))
+
 # 3.3 UML Diagrams
 add_heading_numbered("3.3", "UML Diagrams")
 
 # 3.3.1 Use Case Diagram
 add_subsection_heading("3.3.1", "Use Case Diagram")
-
-uc_path = os.path.join(FIGURES_DIR, "use_case_diagram.png")
-if os.path.exists(uc_path):
-    add_figure(uc_path, "Fig 3.2: Use Case Diagram", width=Inches(5.5))
 
 add_justified_text(
     "The use case diagram illustrates the interactions between the primary actor (User) and the "
@@ -1317,12 +1479,12 @@ add_justified_text(
     "automation use cases, enforced through Flask-Login middleware."
 )
 
+uc_path = os.path.join(FIGURES_DIR, "use_case_diagram.png")
+if os.path.exists(uc_path):
+    add_figure(uc_path, "Fig 3.2: Use Case Diagram", width=Inches(5.5))
+
 # 3.3.2 Class Diagram
 add_subsection_heading("3.3.2", "Class Diagram")
-
-cd_path = os.path.join(FIGURES_DIR, "class_diagram.png")
-if os.path.exists(cd_path):
-    add_figure(cd_path, "Fig 3.3: Class Diagram", width=Inches(5.5))
 
 add_justified_text(
     "The class diagram depicts the object-oriented structure of the system's core modules. The "
@@ -1343,12 +1505,12 @@ add_justified_text(
     "utility classes handle document processing and data export respectively."
 )
 
+cd_path = os.path.join(FIGURES_DIR, "class_diagram.png")
+if os.path.exists(cd_path):
+    add_figure(cd_path, "Fig 3.3: Class Diagram", width=Inches(5.5))
+
 # 3.3.3 Sequence Diagram
 add_subsection_heading("3.3.3", "Sequence Diagram")
-
-sd_path = os.path.join(FIGURES_DIR, "sequence_diagram.png")
-if os.path.exists(sd_path):
-    add_figure(sd_path, "Fig 3.4: Sequence Diagram", width=Inches(5.5))
 
 add_justified_text(
     "The sequence diagram illustrates the end-to-end flow of an automation task. The user submits "
@@ -1368,12 +1530,12 @@ add_justified_text(
     "then packaged and made available for download."
 )
 
+sd_path = os.path.join(FIGURES_DIR, "sequence_diagram.png")
+if os.path.exists(sd_path):
+    add_figure(sd_path, "Fig 3.4: Sequence Diagram", width=Inches(5.5))
+
 # 3.3.4 Activity Diagram
 add_subsection_heading("3.3.4", "Activity Diagram")
-
-ad_path = os.path.join(FIGURES_DIR, "activity_diagram.png")
-if os.path.exists(ad_path):
-    add_figure(ad_path, "Fig 3.5: Activity Diagram", width=Inches(5.5))
 
 add_justified_text(
     "The activity diagram models the workflow of the automation process from task initiation to "
@@ -1391,15 +1553,15 @@ add_justified_text(
     "saving task history, and displaying results to the user through the web interface."
 )
 
+ad_path = os.path.join(FIGURES_DIR, "activity_diagram.png")
+if os.path.exists(ad_path):
+    add_figure(ad_path, "Fig 3.5: Activity Diagram", width=Inches(5.5))
+
 # 3.4 Database Design
 add_heading_numbered("3.4", "Database Design")
 
 # 3.4.1 ER Diagram
 add_subsection_heading("3.4.1", "ER Diagram")
-
-er_path = os.path.join(FIGURES_DIR, "er_diagram.png")
-if os.path.exists(er_path):
-    add_figure(er_path, "Fig 3.6: Entity-Relationship Diagram", width=Inches(5.5))
 
 add_justified_text(
     "The database design for this project is intentionally minimal, as the primary data processing "
@@ -1408,6 +1570,10 @@ add_justified_text(
     "shows the User entity with attributes for id (primary key), username (unique), password_hash, "
     "and created_at timestamp."
 )
+
+er_path = os.path.join(FIGURES_DIR, "er_diagram.png")
+if os.path.exists(er_path):
+    add_figure(er_path, "Fig 3.6: Entity-Relationship Diagram", width=Inches(5.5))
 
 # 3.4.2 Database Tables
 add_subsection_heading("3.4.2", "Database Tables")
@@ -1430,10 +1596,6 @@ add_chapter_heading(4, "IMPLEMENTATION")
 # 4.1 Development Methodology
 add_heading_numbered("4.1", "Development Methodology")
 
-agile_path = os.path.join(FIGURES_DIR, "agile_model.png")
-if os.path.exists(agile_path):
-    add_figure(agile_path, "Fig 4.1: Agile Development Model", width=Inches(5.5))
-
 add_justified_text(
     "The project was developed using the Agile software development methodology, which emphasizes "
     "iterative development, continuous feedback, and adaptive planning. The development was "
@@ -1453,6 +1615,10 @@ add_justified_text(
     "comprehensive testing, and project documentation. This iterative approach enabled early "
     "detection of integration issues and continuous refinement of the AI agent's behavior."
 )
+
+agile_path = os.path.join(FIGURES_DIR, "agile_model.png")
+if os.path.exists(agile_path):
+    add_figure(agile_path, "Fig 4.1: Agile Development Model", width=Inches(5.5))
 
 # 4.2 Technology Stack
 add_heading_numbered("4.2", "Technology Stack")
