@@ -19,7 +19,8 @@ active_agents = {}
 @login_required
 def scraper_page():
     if not Config.has_api_key():
-        flash("Please set your ANTHROPIC_API_KEY in the .env file.", "error")
+        #flash("Please set your ANTHROPIC_API_KEY in the .env file.", "error")
+        flash("Please set your GEMINI_API_KEY in the .env file.", "error")
     return render_template("scraper.html")
 
 
